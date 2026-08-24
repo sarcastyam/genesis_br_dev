@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Explore in 3D — The Himalayan View · Genesis BR Developers</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{ --coal:#0E0D0B; --brass:#D9B76A; --linen:#F3EDE3; --stone:#8B8478; }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html,body{ background:var(--coal); color:var(--linen); font-family:'Inter',sans-serif; overflow:hidden; height:100%; }
+  #canvas-wrap{ position:fixed; inset:0; cursor:grab; }
+  #canvas-wrap:active{ cursor:grabbing; }
+  canvas{ display:block; width:100%; height:100%; }
+
+  .ui{ position:fixed; inset:0; pointer-events:none; z-index:10; }
+  .top-bar{ position:absolute; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center; padding:28px 42px; pointer-events:auto; }
+  .brand{ font-family:'Fraunces', serif; font-size:19px; letter-spacing:0.4px; }
+  .brand b{ color:var(--brass); font-weight:400; }
+  .back-link{ font-size:11.5px; letter-spacing:1.6px; text-transform:uppercase; color:var(--linen); text-decoration:none; opacity:0.75; border:1px solid rgba(217,183,106,0.35); padding:10px 18px; transition:opacity .3s ease, border-color .3s ease; }
+  .back-link:hover{ opacity:1; border-color:var(--brass); }
+
+  .caption-stack{ position:absolute; left:42px; top:50%; transform:translateY(-50%); pointer-events:auto; }
+  .caption-item{ display:flex; align-items:center; gap:14px; padding:11px 0; opacity:0.4; transition:opacity .4s ease; cursor:pointer; }
+  .caption-item.active{ opacity:1; }
+  .caption-dot{ width:6px; height:6px; border-radius:50%; background:var(--stone); transition:all .4s ease; flex-shrink:0; }
+  .caption-item.active .caption-dot{ background:var(--brass); box-shadow:0 0 10px rgba(217,183,106,0.7); width:8px; height:8px; }
+  .caption-text{ font-size:11.5px; letter-spacing:1.6px; text-transform:uppercase; white-space:nowrap; }
+
+  .bottom-bar{ position:absolute; bottom:0; left:0; right:0; padding:40px 42px; display:flex; justify-content:space-between; align-items:flex-end; pointer-events:auto; }
+  .bottom-title{ font-family:'Fraunces', serif; font-size:clamp(26px,3.4vw,44px); font-weight:300; max-width:520px; line-height:1.15; }
+  .bottom-title em{ font-style:italic; color:var(--brass); }
+  .bottom-sub{ font-size:12.5px; color:var(--stone); margin-top:10px; letter-spacing:0.3px; }
+  .cta-btn{ font-size:12px; letter-spacing:1.8px; text-transform:uppercase; font-weight:600; color:var(--coal); background:var(--brass); padding:16px 30px; text-decoration:none; white-space:nowrap; }
+
+  .hint{ position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--stone); opacity:0; animation:hintFade 5s ease forwards; pointer-events:none; text-align:center;}
+  @keyframes hintFade{ 0%{opacity:0;} 15%{opacity:1;} 75%{opacity:1;} 100%{opacity:0;} }
+
+  #loading{ position:fixed; inset:0; background:var(--coal); z-index:50; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; transition:opacity .6s ease; }
+  .load-mark{ font-family:'Fraunces', serif; font-size:22px; letter-spacing:0.5px; }
+  .load-bar{ width:180px; height:1px; background:rgba(217,183,106,0.2); overflow:hidden; }
+  .load-bar span{ display:block; height:100%; width:0%; background:var(--brass); animation:loadProgress 1.4s ease forwards; }
+  @keyframes loadProgress{ to{ width:100%; } }
+
+  .no-webgl{ position:fixed; inset:0; background:var(--coal); z-index:60; display:none; align-items:center; justify-content:center; text-align:center; padding:40px; }
+  .no-webgl div{ max-width:420px; }
+  .no-webgl h2{ font-family:'Fraunces', serif; font-weight:400; font-size:26px; margin-bottom:14px; }
+  .no-webgl p{ color:var(--stone); font-size:14px; line-height:1.7; margin-bottom:22px; }
+
+  @media (max-width:760px){
+    .caption-stack{ display:none; }
+    .top-bar{ padding:20px; }
+    .bottom-bar{ flex-direction:column; align-items:flex-start; gap:20px; padding:26px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="loading"><div class="load-mark">Genesis BR</div><div class="load-bar"><span></span></div></div>
+
+<div class="no-webgl" id="noWebgl">
+  <div>
+    <h2>3D Preview Unavailable</h2>
+    <p>Your browser doesn't support WebGL, which this 3D site model needs. Try a recent version of Chrome, Safari, or Edge.</p>
+    <a href="index.html" class="cta-btn" style="text-decoration:none;">← Back to Genesis BR</a>
+  </div>
+</div>
+
+<div id="canvas-wrap"></div>
+
+<div class="ui">
+  <div class="top-bar">
+    <div class="brand">Genesis <b>BR</b> · 3D Site Model</div>
+    <a href="property-detail.html" class="back-link">← Back to Listing</a>
+  </div>
+
+  <div class="hint">Move your cursor to look around</div>
+
+  <div class="caption-stack" id="captionStack">
+    <div class="caption-item active" data-scene="0"><span class="caption-dot"></span><span class="caption-text">01 — The Site</span></div>
+    <div class="caption-item" data-scene="1"><span class="caption-dot"></span><span class="caption-text">02 — The Structure</span></div>
+    <div class="caption-item" data-scene="2"><span class="caption-dot"></span><span class="caption-text">03 — The Elevation</span></div>
+    <div class="caption-item" data-scene="3"><span class="caption-dot"></span><span class="caption-text">04 — The Investment</span></div>
+  </div>
+
+  <div class="bottom-bar">
+    <div>
+      <div class="bottom-title">The <em>Himalayan</em> View.</div>
+      <div class="bottom-sub">Villa · Matigara · 3,200 sq.ft · Illustrative massing model</div>
+    </div>
+    <a href="about-contact.html#contact" class="cta-btn">Enquire About This Project</a>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var canWebgl = (function(){
+    try{ var c=document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl')||c.getContext('experimental-webgl'))); }catch(e){ return false; }
+  })();
+  if(!canWebgl || typeof THREE === 'undefined'){
+    document.getElementById('loading').style.display='none';
+    document.getElementById('noWebgl').style.display='flex';
+    return;
+  }
+
+  var wrap = document.getElementById('canvas-wrap');
+  var scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x0E0D0B, 0.05);
+
+  var camera = new THREE.PerspectiveCamera(42, wrap.clientWidth/wrap.clientHeight, 0.1, 100);
+  var renderer = new THREE.WebGLRenderer({ antialias:true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+  renderer.setClearColor(0x0E0D0B, 1);
+  wrap.appendChild(renderer.domElement);
+
+  // ---------- LIGHTING ----------
+  scene.add(new THREE.AmbientLight(0x4a4335, 1.3));
+  var key = new THREE.DirectionalLight(0xD9B76A, 1.5);
+  key.position.set(6, 9, 5);
+  scene.add(key);
+  var rim = new THREE.DirectionalLight(0xF3EDE3, 0.5);
+  rim.position.set(-8, 4, -6);
+  scene.add(rim);
+
+  // ---------- GROUND: blueprint-style grid ----------
+  var grid = new THREE.GridHelper(34, 34, 0xD9B76A, 0x2a2620);
+  grid.position.y = 0;
+  grid.material.opacity = 0.35;
+  grid.material.transparent = true;
+  scene.add(grid);
+
+  var groundGeo = new THREE.CircleGeometry(17, 48);
+  var groundMat = new THREE.MeshStandardMaterial({ color:0x0E0D0B, roughness:1, metalness:0 });
+  var ground = new THREE.Mesh(groundGeo, groundMat);
+  ground.rotation.x = -Math.PI/2;
+  ground.position.y = -0.01;
+  scene.add(ground);
+
+  // ---------- BUILDING MASSING MODEL ----------
+  var buildingGroup = new THREE.Group();
+
+  function addBlock(w,h,d,x,y,z, color){
+    var geo = new THREE.BoxGeometry(w,h,d);
+    var mat = new THREE.MeshStandardMaterial({ color: color||0xF3EDE3, roughness:0.7, metalness:0.08 });
+    var mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(x,y,z);
+    var edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color:0xD9B76A, transparent:true, opacity:0.85 }));
+    edges.position.set(x,y,z);
+    buildingGroup.add(mesh);
+    buildingGroup.add(edges);
+    return mesh;
+  }
+
+  addBlock(3.6, 1.15, 2.3, 0, 0.58, 0, 0xEDE7DA);          // base volume
+  addBlock(2.05, 1.05, 1.7, 0.55, 1.68, -0.05, 0xF3EDE3);  // upper volume, offset
+  addBlock(4.0, 0.12, 1.05, -0.1, 2.28, 0.55, 0x1E1B16);   // cantilevered roof slab
+  addBlock(0.16, 1.9, 0.16, -1.55, 0.95, 0.9, 0x1E1B16);   // slim column accent
+  addBlock(0.16, 1.9, 0.16, 1.75, 0.95, -0.95, 0x1E1B16);  // slim column accent
+
+  // glazing plane (glow accent)
+  var glassGeo = new THREE.PlaneGeometry(1.9, 0.9);
+  var glassMat = new THREE.MeshStandardMaterial({ color:0xD9B76A, emissive:0xD9B76A, emissiveIntensity:0.35, roughness:0.2, metalness:0.4, transparent:true, opacity:0.5, side:THREE.DoubleSide });
+  var glass = new THREE.Mesh(glassGeo, glassMat);
+  glass.position.set(0.55, 1.68, 0.81);
+  buildingGroup.add(glass);
+
+  buildingGroup.position.y = 0;
+  scene.add(buildingGroup);
+
+  // ---------- PARTICLES ----------
+  var particleCount = 260;
+  var particleGeo = new THREE.BufferGeometry();
+  var positions = new Float32Array(particleCount*3);
+  for(var i=0;i<particleCount;i++){
+    var a = Math.random()*Math.PI*2;
+    var r = 6 + Math.random()*10;
+    positions[i*3]   = Math.cos(a)*r;
+    positions[i*3+1] = Math.random()*7;
+    positions[i*3+2] = Math.sin(a)*r;
+  }
+  particleGeo.setAttribute('position', new THREE.BufferAttribute(positions,3));
+  var particleMat = new THREE.PointsMaterial({ color:0xD9B76A, size:0.045, transparent:true, opacity:0.55, blending:THREE.AdditiveBlending, depthWrite:false });
+  var particles = new THREE.Points(particleGeo, particleMat);
+  scene.add(particles);
+
+  // ---------- CAMERA ORBIT (cursor-driven) ----------
+  var radius = 8.4, baseHeight = 3.4;
+  var targetAz = 0.5, targetEl = 0;
+  var curAz = 0.5, curEl = 0;
+  var pointerActive = false;
+
+  function onPointerMove(clientX, clientY){
+    var nx = (clientX / window.innerWidth) - 0.5;
+    var ny = (clientY / window.innerHeight) - 0.5;
+    targetAz = 0.5 + nx * 1.7;
+    targetEl = ny * -1.6;
+    pointerActive = true;
+  }
+  window.addEventListener('mousemove', function(e){ onPointerMove(e.clientX, e.clientY); });
+  window.addEventListener('touchmove', function(e){ if(e.touches[0]) onPointerMove(e.touches[0].clientX, e.touches[0].clientY); }, {passive:true});
+
+  // ---------- SCENE PRESETS (caption-driven camera positions) ----------
+  var presets = [
+    { az:0.5,  height:3.4,  dist:8.4,  label:'site' },
+    { az:2.1,  height:2.0,  dist:5.6,  label:'structure' },
+    { az:-1.3, height:1.1,  dist:4.3,  label:'elevation' },
+    { az:0.9,  height:5.2,  dist:10.5, label:'investment' }
+  ];
+  var activePreset = 0;
+  var presetBlend = { az:0.5, height:3.4, dist:8.4 };
+
+  document.querySelectorAll('.caption-item').forEach(function(item){
+    item.addEventListener('click', function(){
+      document.querySelectorAll('.caption-item').forEach(function(i){ i.classList.remove('active'); });
+      item.classList.add('active');
+      activePreset = parseInt(item.dataset.scene);
+    });
+  });
+
+  var clock = new THREE.Clock();
+
+  function animate(){
+    requestAnimationFrame(animate);
+    var t = clock.getElapsedTime();
+
+    // idle autonomous drift so it feels alive even without cursor input
+    var idle = Math.sin(t*0.06) * 0.15;
+    var preset = presets[activePreset];
+    presetBlend.az += (preset.az - presetBlend.az) * 0.03;
+    presetBlend.height += (preset.height - presetBlend.height) * 0.03;
+    presetBlend.dist += (preset.dist - presetBlend.dist) * 0.03;
+
+    curAz += ((pointerActive ? targetAz : 0.5) + presetBlend.az - 0.5 + idle - curAz) * 0.045;
+    curEl += ((pointerActive ? targetEl : 0) - curEl) * 0.045;
+
+    var az = curAz;
+    var dist = presetBlend.dist;
+    var height = presetBlend.height + curEl;
+
+    camera.position.x = Math.sin(az) * dist;
+    camera.position.z = Math.cos(az) * dist;
+    camera.position.y = height;
+    camera.lookAt(0, 1.1, 0);
+
+    buildingGroup.rotation.y = Math.sin(t*0.05) * 0.04;
+    glass.material.emissiveIntensity = 0.28 + Math.sin(t*1.4) * 0.08;
+    particles.rotation.y = t * 0.015;
+
+    renderer.render(scene, camera);
+  }
+
+  function onResize(){
+    camera.aspect = wrap.clientWidth / wrap.clientHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+  }
+  window.addEventListener('resize', onResize);
+
+  animate();
+
+  setTimeout(function(){
+    var loading = document.getElementById('loading');
+    loading.style.opacity = '0';
+    setTimeout(function(){ loading.style.display='none'; }, 650);
+  }, 500);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sell Your Property — Genesis BR Developers</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .sell-hero{ padding:170px 56px 20px; max-width:900px; margin:0 auto; }
+  .sell-hero p{ color:var(--stone); margin-top:16px; font-size:15px; max-width:520px; }
+  .sell-wrap{ max-width:820px; margin:0 auto; padding:40px 56px 160px; }
+  .upload-box{ border:1px dashed rgba(243,237,227,0.3); padding:40px; text-align:center; font-size:13px; color:var(--stone); cursor:pointer; transition:border-color .3s ease, background .3s ease; }
+  .upload-box:hover{ border-color:var(--brass-bright); background:rgba(217,183,106,0.04); }
+  .success{ display:none; text-align:center; padding:80px 40px; border:1px solid var(--glass-border); background:var(--glass-bg); backdrop-filter:blur(14px); }
+  .success h2{ font-family:'Fraunces',serif; font-size:34px; margin-top:20px; }
+  @media(max-width:960px){ .sell-hero, .sell-wrap{ padding-left:22px; padding-right:22px; } }
+</style>
+</head>
+<body>
+
+<nav class="site-nav solid">
+  <a href="index.html" class="logo">Genesis BR</a>
+  <ul class="nav-links">
+    <li><a href="listings.html">Buy</a></li><li><a href="listings.html">Rent</a></li>
+    <li><a href="listings.html">Projects</a></li><li><a href="listings.html">Plots</a></li>
+    <li><a href="about-contact.html">Locations</a></li><li><a href="about-contact.html">About</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="valuation.html" class="nav-icon-link">Valuation</a>
+    <a href="about-contact.html" class="btn-gold" data-magnetic>Talk to Expert</a>
+  </div>
+</nav>
+
+<div class="sell-hero">
+  <div class="eyebrow reveal">Sell With Genesis</div>
+  <h1 class="section-title reveal serif" style="padding:0;">Your Property. Our Network.</h1>
+  <p class="reveal">Thinking of selling? Tell us about your property and our team will help you understand its potential market value.</p>
+</div>
+
+<div class="sell-wrap">
+  <form class="reveal" id="sellForm">
+    <div class="form-grid">
+      <div class="form-field"><label>Full Name</label><input required placeholder="Your name"></div>
+      <div class="form-field"><label>Phone Number</label><input required placeholder="+91"></div>
+      <div class="form-field"><label>Property Type</label>
+        <select><option>Apartment</option><option>House</option><option>Villa</option><option>Plot</option><option>Commercial</option></select>
+      </div>
+      <div class="form-field"><label>Location</label>
+        <select><option>Siliguri</option><option>Matigara</option><option>Dagapur</option><option>Sevoke Road</option><option>Other</option></select>
+      </div>
+      <div class="form-field"><label>Property Area (sq.ft)</label><input type="number" placeholder="e.g. 1800"></div>
+      <div class="form-field"><label>Expected Price (₹)</label><input type="number" placeholder="e.g. 8500000"></div>
+      <div class="form-field full"><label>Property Description</label><textarea rows="4" placeholder="Tell us more about the property..."></textarea></div>
+      <div class="form-field full">
+        <label>Upload Property Photos</label>
+        <div class="upload-box">Drag photos here or click to browse (demo only)</div>
+      </div>
+      <div class="form-field full"><label>Additional Details</label><textarea rows="3" placeholder="Anything else our team should know?"></textarea></div>
+    </div>
+    <button type="submit" class="btn-gold" data-magnetic style="margin-top:32px; width:100%; padding:16px;">Request Property Valuation</button>
+  </form>
+
+  <div class="success" id="successPanel">
+    <div class="eyebrow" style="justify-content:center;">Thank You</div>
+    <h2>Our property specialist will contact you shortly.</h2>
+    <a href="index.html" class="btn-outline dark" style="margin-top:24px;">Back to Home</a>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-statement serif">Let's find somewhere worth calling home.</div>
+  <div class="footer-grid">
+    <div><h4>Genesis BR Developers</h4><p style="opacity:0.8; max-width:280px; font-size:14px; line-height:1.7;">Your trusted real-estate partner in Siliguri, West Bengal.</p></div>
+    <div><h4>Explore</h4><ul><li><a href="listings.html">Buy</a></li><li><a href="listings.html">Rent</a></li><li><a href="listings.html">Projects</a></li><li><a href="listings.html">Plots</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="about-contact.html">About</a></li><li><a href="about-contact.html">Contact</a></li><li><a href="sell.html">Sell</a></li><li><a href="valuation.html">Valuation</a></li></ul></div>
+    <div><h4>Connect</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">YouTube</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Genesis BR Developers. Prototype for demonstration.</span><span>Privacy Policy · Terms · Disclaimer</span></div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  document.getElementById('sellForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('sellForm').style.display = 'none';
+    document.getElementById('successPanel').style.display = 'block';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Himalayan View — Genesis BR Developers</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .gallery{ margin-top:100px; padding:0 56px; max-width:1400px; margin-left:auto; margin-right:auto; display:grid; grid-template-columns:2fr 1fr; gap:14px; height:560px; }
+  .gallery img{ width:100%; height:100%; object-fit:cover; }
+  .gallery .stack{ display:grid; grid-template-rows:1fr 1fr; gap:14px; }
+  .tabs{ display:flex; gap:10px; margin:24px 0 0; padding:0 56px; max-width:1400px; margin-left:auto; margin-right:auto; }
+  .tab{ font-size:11.5px; letter-spacing:1.6px; text-transform:uppercase; padding:10px 18px; border:1px solid rgba(243,237,227,0.2); color:var(--linen); cursor:pointer; }
+  .tab.active{ background:var(--glass-bg); color:var(--brass-bright); border-color:var(--brass-bright); backdrop-filter:blur(8px); }
+  .detail-grid{ display:grid; grid-template-columns:2fr 1fr; gap:70px; padding:80px 56px; max-width:1400px; margin:0 auto; }
+  .price-line{ display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--line); padding-bottom:24px; margin-bottom:24px; }
+  .stat-row{ display:flex; gap:36px; margin:24px 0 36px; flex-wrap:wrap; }
+  .stat{ font-size:13px; color:var(--stone); }
+  .stat b{ display:block; font-family:'Fraunces',serif; font-size:20px; color:var(--off-white); }
+  .feature-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:18px; }
+  .feature{ border:1px solid var(--line); padding:16px; font-size:13px; text-align:center; background:rgba(217,183,106,0.04); }
+  .sidebar-card{ border:1px solid var(--glass-border); background:var(--glass-bg); backdrop-filter:blur(14px); padding:32px; position:sticky; top:110px; }
+  @media(max-width:960px){ .gallery{ grid-template-columns:1fr; height:auto; padding:0 22px;} .gallery .stack{ grid-template-columns:1fr 1fr; grid-template-rows:none;} .tabs{ padding:0 22px;} .detail-grid{ grid-template-columns:1fr; padding:60px 22px; } .feature-grid{ grid-template-columns:1fr 1fr;} }
+</style>
+</head>
+<body>
+
+<nav class="site-nav solid">
+  <a href="index.html" class="logo">Genesis BR</a>
+  <ul class="nav-links">
+    <li><a href="listings.html">Buy</a></li><li><a href="listings.html">Rent</a></li>
+    <li><a href="listings.html">Projects</a></li><li><a href="listings.html">Plots</a></li>
+    <li><a href="about-contact.html">Locations</a></li><li><a href="about-contact.html">About</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="valuation.html" class="nav-icon-link">Valuation</a>
+    <a href="about-contact.html" class="btn-gold" data-magnetic>Talk to Expert</a>
+  </div>
+</nav>
+
+<div class="gallery">
+  <img class="reveal-img" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80" alt="Main property view">
+  <div class="stack">
+    <img class="reveal-img" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80" alt="Interior">
+    <img class="reveal-img" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Living room">
+  </div>
+</div>
+<div class="tabs">
+  <div class="tab active">Gallery</div><div class="tab">360°</div><a href="explore-3d.html" class="tab" style="text-decoration:none; color:inherit;">3D View</a><div class="tab">Floor Plan</div>
+</div>
+
+<div class="detail-grid">
+  <div>
+    <div class="eyebrow reveal">Villa · Matigara</div>
+    <h1 class="section-title reveal" style="font-size:clamp(30px,3.6vw,48px); padding:0;">The Himalayan View</h1>
+
+    <div class="stat-row reveal">
+      <div class="stat"><b>3,200</b>sq.ft</div>
+      <div class="stat"><b>3</b>Bedrooms</div>
+      <div class="stat"><b>3</b>Bathrooms</div>
+      <div class="stat"><b>Ready</b>to Move</div>
+    </div>
+
+    <h3 class="serif reveal" style="font-size:22px; margin-top:40px;">About this property</h3>
+    <p class="reveal" style="margin-top:14px; line-height:1.8; color:var(--stone); max-width:600px;">
+      Set against the foothills on the edge of Matigara, The Himalayan View pairs full-height glazing with warm timber detailing —
+      a home built for long mornings facing the hills and quiet, considered evenings. Every room opens toward the view.
+    </p>
+
+    <h3 class="serif reveal" style="font-size:22px; margin-top:48px;">Key Features</h3>
+    <div class="feature-grid reveal">
+      <div class="feature">Parking</div><div class="feature">Security</div><div class="feature">Garden</div>
+      <div class="feature">Lift</div><div class="feature">Power Backup</div><div class="feature">Water Supply</div>
+    </div>
+
+    <h3 class="serif reveal" style="font-size:22px; margin-top:48px;">Location</h3>
+    <img class="reveal-img" style="margin-top:16px; height:320px; object-fit:cover;" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80" alt="Map area">
+  </div>
+
+  <aside>
+    <div class="sidebar-card">
+      <div class="price-line">
+        <div class="serif" style="font-size:30px;">₹1.85 Cr</div>
+        <div style="font-size:12px; color:var(--stone);">For Sale</div>
+      </div>
+      <a href="#" class="btn-gold" data-magnetic style="width:100%; text-align:center; margin-bottom:12px;">Schedule a Visit</a>
+      <a href="#" class="btn-outline dark" style="width:100%; text-align:center; margin-bottom:12px;">Request a Callback</a>
+      <a href="#" class="btn-outline dark" style="width:100%; text-align:center;">Contact Agent</a>
+    </div>
+  </aside>
+</div>
+
+<section class="section-alt">
+  <div class="eyebrow reveal">Similar Properties</div>
+  <h2 class="section-title reveal" style="font-size:clamp(26px,3vw,38px);">More in Matigara &amp; Nearby.</h2>
+  <div class="grid-3" style="display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:40px;">
+    <a href="property-detail.html" style="text-decoration:none;color:inherit;" class="p-card reveal-img"><div class="p-card-inner"><div class="p-card-img" style="background-image:url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=700&q=80'); height:300px;"></div><div class="p-card-shade"></div><div class="p-card-info"><div><div class="p-card-name serif">Genesis Green Acres</div><div class="p-card-loc">Plot · Dagapur</div></div></div></div></a>
+    <a href="property-detail.html" style="text-decoration:none;color:inherit;" class="p-card reveal-img"><div class="p-card-inner"><div class="p-card-img" style="background-image:url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=700&q=80'); height:300px;"></div><div class="p-card-shade"></div><div class="p-card-info"><div><div class="p-card-name serif">Kawakhari Commons</div><div class="p-card-loc">House · 4 BHK</div></div></div></div></a>
+    <a href="property-detail.html" style="text-decoration:none;color:inherit;" class="p-card reveal-img"><div class="p-card-inner"><div class="p-card-img" style="background-image:url('https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=700&q=80'); height:300px;"></div><div class="p-card-shade"></div><div class="p-card-info"><div><div class="p-card-name serif">Genesis Skyline</div><div class="p-card-loc">Apartment · Siliguri</div></div></div></div></a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-statement serif">Let's find somewhere worth calling home.</div>
+  <div class="footer-grid">
+    <div><h4>Genesis BR Developers</h4><p style="opacity:0.8; max-width:280px; font-size:14px; line-height:1.7;">Your trusted real-estate partner in Siliguri, West Bengal.</p></div>
+    <div><h4>Explore</h4><ul><li><a href="listings.html">Buy</a></li><li><a href="listings.html">Rent</a></li><li><a href="listings.html">Projects</a></li><li><a href="listings.html">Plots</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="about-contact.html">About</a></li><li><a href="about-contact.html">Contact</a></li><li><a href="sell.html">Sell</a></li><li><a href="valuation.html">Valuation</a></li></ul></div>
+    <div><h4>Connect</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">YouTube</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Genesis BR Developers. Prototype for demonstration.</span><span>Privacy Policy · Terms · Disclaimer</span></div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

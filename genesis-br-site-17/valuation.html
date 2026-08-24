@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Property Valuation — Genesis BR Developers</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .val-hero{ padding:170px 56px 40px; max-width:900px; margin:0 auto; text-align:center; }
+  .val-hero p{ color:var(--stone); margin-top:16px; font-size:15px; }
+  .val-wrap{ max-width:820px; margin:0 auto; padding:0 56px 160px; }
+  .step-panel{ border:1px solid var(--glass-border); background:var(--glass-bg); backdrop-filter:blur(14px); padding:44px; margin-top:20px; }
+  .step-label{ font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--brass-bright); margin-bottom:20px; }
+  .option-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+  .option{ padding:12px 20px; border:1px solid rgba(243,237,227,0.2); color:var(--linen); font-size:13.5px; cursor:pointer; transition:all .2s ease; }
+  .option.active, .option:hover{ background:rgba(217,183,106,0.15); color:var(--brass-bright); border-color:var(--brass-bright); }
+  .years-toggle{ display:flex; gap:10px; margin-top:16px; }
+  .years-toggle .option{ flex:1; text-align:center; }
+  .results{ margin-top:40px; background:var(--charcoal-panel); border:1px solid var(--line); color:var(--off-white); padding:48px; }
+  .result-row{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:24px; margin-bottom:34px; }
+  .result-stat .label{ font-size:11px; letter-spacing:1.6px; text-transform:uppercase; color:var(--stone); margin-bottom:8px; }
+  .result-stat .value{ font-family:'Fraunces',serif; font-size:30px; }
+  .result-stat .value.gold{ color:var(--brass-bright); }
+  .graph{ width:100%; height:200px; margin-top:20px; }
+  .disclaimer{ font-size:11.5px; color:var(--stone); margin-top:24px; border-top:1px solid var(--line); padding-top:18px; }
+  @media(max-width:960px){ .val-hero, .val-wrap{ padding-left:22px; padding-right:22px; } .step-panel, .results{ padding:26px; } }
+</style>
+</head>
+<body>
+
+<nav class="site-nav solid">
+  <a href="index.html" class="logo">Genesis BR</a>
+  <ul class="nav-links">
+    <li><a href="listings.html">Buy</a></li><li><a href="listings.html">Rent</a></li>
+    <li><a href="listings.html">Projects</a></li><li><a href="listings.html">Plots</a></li>
+    <li><a href="about-contact.html">Locations</a></li><li><a href="about-contact.html">About</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="sell.html" class="nav-icon-link">Sell</a>
+    <a href="about-contact.html" class="btn-gold" data-magnetic>Talk to Expert</a>
+  </div>
+</nav>
+
+<div class="val-hero">
+  <div class="eyebrow reveal">Investment Tool</div>
+  <h1 class="section-title reveal serif" style="padding:0; margin:0 auto;">What's Your Property Worth Tomorrow?</h1>
+  <p class="reveal">Tell us a little about what you own — we'll estimate its potential future value.</p>
+</div>
+
+<div class="val-wrap">
+  <div class="step-panel reveal">
+    <div class="step-label">01 — What do you own?</div>
+    <div class="option-row">
+      <div class="option active" data-type>Plot</div><div class="option" data-type>Apartment</div>
+      <div class="option" data-type>House</div><div class="option" data-type>Commercial</div><div class="option" data-type>Land</div>
+    </div>
+
+    <div class="step-label" style="margin-top:34px;">02 — Location</div>
+    <div class="option-row">
+      <div class="option active" data-loc>Siliguri</div><div class="option" data-loc>Matigara</div>
+      <div class="option" data-loc>Dagapur</div><div class="option" data-loc>Sevoke Road</div><div class="option" data-loc>Other</div>
+    </div>
+
+    <div class="step-label" style="margin-top:34px;">03 — Property Details</div>
+    <div class="form-grid" style="margin-top:12px;">
+      <div class="form-field"><label>Area (sq.ft)</label><input id="areaInput" type="number" placeholder="e.g. 1800" value="1800"></div>
+      <div class="form-field"><label>Current Estimated Value (₹)</label><input id="valueInput" type="number" placeholder="e.g. 5000000" value="5000000"></div>
+      <div class="form-field"><label>Property Age (years)</label><input id="ageInput" type="number" placeholder="e.g. 3" value="3"></div>
+      <div class="form-field"><label>Corner Property?</label><select><option>No</option><option>Yes</option></select></div>
+    </div>
+
+    <div class="step-label" style="margin-top:34px;">04 — Projection Window</div>
+    <div class="years-toggle">
+      <div class="option active" data-years="5">5 Years</div>
+      <div class="option" data-years="10">10 Years</div>
+    </div>
+
+    <button class="btn-gold" data-magnetic id="estimateBtn" style="margin-top:32px; width:100%; padding:16px;">Estimate Future Value</button>
+  </div>
+
+  <div class="results reveal" id="resultsPanel">
+    <div class="result-row">
+      <div class="result-stat"><div class="label">Current Estimated Value</div><div class="value" id="rCurrent">₹50,00,000</div></div>
+      <div class="result-stat"><div class="label">Estimated Growth</div><div class="value gold" id="rGrowth">+6.4%/yr</div></div>
+    </div>
+    <div class="result-row">
+      <div class="result-stat"><div class="label">Potential Value (5 yrs)</div><div class="value gold" id="r5">₹68,50,000</div></div>
+      <div class="result-stat"><div class="label">Potential Value (10 yrs)</div><div class="value gold" id="r10">₹92,00,000</div></div>
+    </div>
+    <svg class="graph" viewBox="0 0 700 200" id="graphSvg">
+      <polyline id="graphLine" fill="none" stroke="#D9B76A" stroke-width="2.5" points="0,180 175,150 350,120 525,80 700,30" />
+    </svg>
+    <div class="disclaimer">Illustrative estimate based on demo market assumptions. Actual future property values may vary.</div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-statement serif">Let's find somewhere worth calling home.</div>
+  <div class="footer-grid">
+    <div><h4>Genesis BR Developers</h4><p style="opacity:0.8; max-width:280px; font-size:14px; line-height:1.7;">Your trusted real-estate partner in Siliguri, West Bengal.</p></div>
+    <div><h4>Explore</h4><ul><li><a href="listings.html">Buy</a></li><li><a href="listings.html">Rent</a></li><li><a href="listings.html">Projects</a></li><li><a href="listings.html">Plots</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="about-contact.html">About</a></li><li><a href="about-contact.html">Contact</a></li><li><a href="sell.html">Sell</a></li><li><a href="valuation.html">Valuation</a></li></ul></div>
+    <div><h4>Connect</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">YouTube</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Genesis BR Developers. Prototype for demonstration.</span><span>Privacy Policy · Terms · Disclaimer</span></div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  document.querySelectorAll('.option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const group = opt.closest('.option-row');
+      group.querySelectorAll('.option').forEach(o => o.classList.remove('active'));
+      opt.classList.add('active');
+    });
+  });
+
+  function formatINR(n){
+    return '₹' + Math.round(n).toLocaleString('en-IN');
+  }
+
+  document.getElementById('estimateBtn').addEventListener('click', () => {
+    const current = parseFloat(document.getElementById('valueInput').value) || 5000000;
+    const yearsBtn = document.querySelector('[data-years].active');
+    const years = parseInt(yearsBtn ? yearsBtn.dataset.years : 5);
+    const growthRate = 0.064; // illustrative demo assumption
+
+    const val5 = current * Math.pow(1 + growthRate, 5);
+    const val10 = current * Math.pow(1 + growthRate, 10);
+    const valFinal = years === 10 ? val10 : val5;
+
+    document.getElementById('rCurrent').textContent = formatINR(current);
+    document.getElementById('rGrowth').textContent = '+' + (growthRate*100).toFixed(1) + '%/yr';
+    document.getElementById('r5').textContent = formatINR(val5);
+    document.getElementById('r10').textContent = formatINR(val10);
+
+    // animate graph line based on trajectory to selected horizon
+    const points = [0,1,3,5,10].filter(y => y <= years);
+    const maxVal = valFinal;
+    const w = 700, h = 200, pad = 20;
+    const coords = points.map((y, i) => {
+      const x = (i / (points.length - 1)) * w;
+      const v = current * Math.pow(1 + growthRate, y);
+      const yPos = h - pad - ((v - current) / (maxVal - current || 1)) * (h - pad*2);
+      return `${x},${yPos}`;
+    }).join(' ');
+    document.getElementById('graphLine').setAttribute('points', coords);
+
+    document.getElementById('resultsPanel').scrollIntoView({ behavior:'smooth', block:'center' });
+  });
+</script>
+</body>
+</html>

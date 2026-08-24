@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Browse Properties — Genesis BR Developers</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .listings-hero{ padding:170px 56px 60px; max-width:1400px; margin:0 auto; }
+  .listings-layout{ max-width:1400px; margin:0 auto; padding:0 56px 140px; display:grid; grid-template-columns:280px 1fr; gap:48px; }
+  .filter-panel{ border-right:1px solid var(--line); padding-right:36px; height:fit-content; position:sticky; top:110px; }
+  .filter-group{ margin-bottom:34px; }
+  .filter-group h4{ font-size:11px; letter-spacing:1.8px; text-transform:uppercase; color:var(--stone); margin-bottom:16px; }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{ font-size:12.5px; padding:8px 14px; border:1px solid rgba(243,237,227,0.2); color:var(--linen); cursor:pointer; transition:all .25s ease; }
+  .chip.active, .chip:hover{ background:var(--glass-bg); color:var(--brass-bright); border-color:var(--brass-bright); backdrop-filter:blur(8px); }
+  .grid-3{ display:grid; grid-template-columns:repeat(2, 1fr); gap:26px; }
+  .sort-row{ display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; font-size:13px; color:var(--stone); }
+  .sort-row select{ border:none; border-bottom:1px solid rgba(243,237,227,0.25); background:transparent; color:var(--linen); font-family:'Inter',sans-serif; font-size:13px; padding:6px 0; }
+  @media (max-width:960px){ .listings-layout{ grid-template-columns:1fr; padding:0 22px 100px;} .filter-panel{ position:static; border-right:none; padding-right:0; border-bottom:1px solid var(--line); padding-bottom:24px;} .grid-3{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<nav class="site-nav solid">
+  <a href="index.html" class="logo">Genesis BR</a>
+  <ul class="nav-links">
+    <li><a href="listings.html">Buy</a></li>
+    <li><a href="listings.html">Rent</a></li>
+    <li><a href="listings.html">Projects</a></li>
+    <li><a href="listings.html">Plots</a></li>
+    <li><a href="about-contact.html">Locations</a></li>
+    <li><a href="about-contact.html">About</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="valuation.html" class="nav-icon-link">Valuation</a>
+    <a href="about-contact.html" class="btn-gold" data-magnetic>Talk to Expert</a>
+  </div>
+</nav>
+
+<div class="listings-hero section-alt" style="max-width:none; padding-left:0; padding-right:0;">
+  <div style="max-width:1400px; margin:0 auto; padding:0 56px;">
+    <div class="eyebrow reveal">142 Properties Available</div>
+    <h1 class="section-title reveal serif">Every Address We'd Stand Behind.</h1>
+  </div>
+</div>
+
+<div class="listings-layout">
+  <aside class="filter-panel reveal">
+    <div class="filter-group">
+      <h4>Transaction</h4>
+      <div class="chip-row"><div class="chip active">Buy</div><div class="chip">Rent</div></div>
+    </div>
+    <div class="filter-group">
+      <h4>Property Type</h4>
+      <div class="chip-row">
+        <div class="chip active">Apartment</div><div class="chip">House</div><div class="chip">Villa</div>
+        <div class="chip">Plot</div><div class="chip">Office</div><div class="chip">Shop</div>
+      </div>
+    </div>
+    <div class="filter-group">
+      <h4>BHK</h4>
+      <div class="chip-row"><div class="chip">1</div><div class="chip active">2</div><div class="chip active">3</div><div class="chip">4+</div></div>
+    </div>
+    <div class="filter-group">
+      <h4>Location</h4>
+      <div class="chip-row">
+        <div class="chip active">Siliguri</div><div class="chip">Matigara</div><div class="chip">Dagapur</div>
+        <div class="chip">Sevoke Road</div><div class="chip">Pradhan Nagar</div><div class="chip">Kawakhari</div>
+      </div>
+    </div>
+    <div class="filter-group">
+      <h4>Price Range</h4>
+      <div style="display:flex; gap:12px;">
+        <input placeholder="Min ₹" style="border:none;border-bottom:1px solid rgba(243,237,227,0.2); padding:8px 0; width:100%; font-family:'Inter',sans-serif; background:transparent; color:var(--linen);">
+        <input placeholder="Max ₹" style="border:none;border-bottom:1px solid rgba(243,237,227,0.2); padding:8px 0; width:100%; font-family:'Inter',sans-serif; background:transparent; color:var(--linen);">
+      </div>
+    </div>
+    <div class="filter-group">
+      <h4>Amenities</h4>
+      <div class="chip-row">
+        <div class="chip">Parking</div><div class="chip">Garden</div><div class="chip">Security</div>
+        <div class="chip">Lift</div><div class="chip">Power Backup</div><div class="chip">Water Supply</div>
+      </div>
+    </div>
+    <div class="filter-group">
+      <h4>Status</h4>
+      <div class="chip-row"><div class="chip active">Ready to Move</div><div class="chip">Under Construction</div><div class="chip">New Launch</div></div>
+    </div>
+    <a href="#" class="btn-outline dark" style="width:100%; text-align:center;">Apply Filters</a>
+  </aside>
+
+  <div>
+    <div class="sort-row">
+      <span>Showing 6 of 142 properties</span>
+      <select><option>Recommended</option><option>Newest</option><option>Price: Low to High</option><option>Price: High to Low</option><option>Area</option></select>
+    </div>
+    <div class="grid-3">
+      <a href="property-detail.html" style="text-decoration:none; color:inherit;" class="p-card reveal-img" data-cursor-expand>
+        <div class="p-card-inner">
+          <div class="p-card-img" style="background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80')"></div>
+          <div class="p-card-shade"></div>
+          <div class="p-card-tag">For Sale</div>
+          <div class="p-card-explore">View Details</div>
+          <div class="p-card-info"><div><div class="p-card-name serif">The Himalayan View</div><div class="p-card-loc">Villa · Matigara · 3 BHK</div></div><div class="p-card-price serif">₹1.85 Cr</div></div>
+        </div>
+      </a>
+      <a href="property-detail.html" style="text-decoration:none; color:inherit;" class="p-card reveal-img" data-cursor-expand>
+        <div class="p-card-inner">
+          <div class="p-card-img" style="background-image:url('https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=80')"></div>
+          <div class="p-card-shade"></div>
+          <div class="p-card-tag">For Rent</div>
+          <div class="p-card-explore">View Details</div>
+          <div class="p-card-info"><div><div class="p-card-name serif">Sevoke Heights</div><div class="p-card-loc">Apartment · 2 BHK</div></div><div class="p-card-price serif">₹32,000/mo</div></div>
+        </div>
+      </a>
+      <a href="property-detail.html" style="text-decoration:none; color:inherit;" class="p-card reveal-img" data-cursor-expand>
+        <div class="p-card-inner">
+          <div class="p-card-img" style="background-image:url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80')"></div>
+          <div class="p-card-shade"></div>
+          <div class="p-card-tag">New Launch</div>
+          <div class="p-card-explore">View Details</div>
+          <div class="p-card-info"><div><div class="p-card-name serif">Genesis Green Acres</div><div class="p-card-loc">Plot · Dagapur</div></div><div class="p-card-price serif">From ₹42L</div></div>
+        </div>
+      </a>
+      <a href="property-detail.html" style="text-decoration:none; color:inherit;" class="p-card reveal-img" data-cursor-expand>
+        <div class="p-card-inner">
+          <div class="p-card-img" style="background-image:url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80')"></div>
+          <div class="p-card-shade"></div>
+          <div class="p-card-tag">Ready to Move</div>
+          <div class="p-card-explore">View Details</div>
+          <div class="p-card-info"><div><div class="p-card-name serif">Pradhan Residency</div><div class="p-card-loc">Apartment · 3 BHK</div></div><div class="p-card-price serif">₹78L</div></div>
+        </div>
+      </a>
+      <a href="property-detail.html" style="text-decoration:none; color:inherit;" class="p-card reveal-img" data-cursor-expand>
+        <div class="p-card-inner">
+          <div class="p-card-img" style="background-image:url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80')"></div>
+          <div class="p-card-shade"></div>
+          <div class="p-card-tag">For Sale</div>
+          <div class="p-card-explore">View Details</div>
+          <div class="p-card-info"><div><div class="p-card-name serif">Kawakhari Commons</div><div class="p-card-loc">House · 4 BHK</div></div><div class="p-card-price serif">₹1.1 Cr</div></div>
+        </div>
+      </a>
+      <a href="property-detail.html" style="text-decoration:none; color:inherit;" class="p-card reveal-img" data-cursor-expand>
+        <div class="p-card-inner">
+          <div class="p-card-img" style="background-image:url('https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=900&q=80')"></div>
+          <div class="p-card-shade"></div>
+          <div class="p-card-tag">Under Construction</div>
+          <div class="p-card-explore">View Details</div>
+          <div class="p-card-info"><div><div class="p-card-name serif">Genesis Skyline</div><div class="p-card-loc">Apartment · Siliguri</div></div><div class="p-card-price serif">From ₹56L</div></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-statement serif">Let's find somewhere worth calling home.</div>
+  <div class="footer-grid">
+    <div><h4>Genesis BR Developers</h4><p style="opacity:0.8; max-width:280px; font-size:14px; line-height:1.7;">Your trusted real-estate partner in Siliguri, West Bengal.</p></div>
+    <div><h4>Explore</h4><ul><li><a href="listings.html">Buy</a></li><li><a href="listings.html">Rent</a></li><li><a href="listings.html">Projects</a></li><li><a href="listings.html">Plots</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="about-contact.html">About</a></li><li><a href="about-contact.html">Contact</a></li><li><a href="sell.html">Sell</a></li><li><a href="valuation.html">Valuation</a></li></ul></div>
+    <div><h4>Connect</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">YouTube</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Genesis BR Developers. Prototype for demonstration.</span><span>Privacy Policy · Terms · Disclaimer</span></div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
